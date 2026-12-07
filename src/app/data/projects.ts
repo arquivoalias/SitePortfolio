@@ -46,12 +46,12 @@ import esquina7 from "@/assets-web/ESQUINA07.webp";
 import esquina8 from "@/assets-web/ESQUINA08.webp";
 import esquina9 from "@/assets-web/ESQUINA09.webp";
 import esquina10 from "@/assets-web/ESQUINA10.webp";
-import cajua01 from "@/assets-web/cajua01.webp";
-import cajua02 from "@/assets-web/cajua02.webp";
-import cajua03 from "@/assets-web/cajua03.webp";
-import cajua04 from "@/assets-web/cajua04.webp";
-import cajua05 from "@/assets-web/cajua05.webp";
-import cajua06 from "@/assets-web/cajua06.webp";
+import cajua01 from "@/assets-web/CAJUA01.webp";
+import cajua02 from "@/assets-web/CAJUA02.webp";
+import cajua03 from "@/assets-web/CAJUA03.webp";
+import cajua04 from "@/assets-web/CAJUA04.webp";
+import cajua05 from "@/assets-web/CAJUA05.webp";
+import cajua06 from "@/assets-web/CAJUA06.webp";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 export const projects: Project[] = [
