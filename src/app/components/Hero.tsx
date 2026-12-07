@@ -118,7 +118,7 @@ const scrollToProjects = () => {
   ref={bentoRef}
   className="hidden lg:block shrink-0 overflow-hidden"
   style={{
-    width: 340,
+    width: "clamp(280px, 32vw, 410px)",
     position: "relative",
     alignSelf: "stretch",
     willChange: "transform",

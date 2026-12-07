@@ -73,18 +73,15 @@
 
     filter:brightness(1.15);
 }
-.hero-bento-copy{
-     content-visibility: auto;
-  contain-intrinsic-size: 4244px 23320px;
-    width:4244px;
-    height:23320px;
 
-    position:relative;
-
-    margin-bottom:64px;
-
-    flex-shrink:0;
+.hero-bento-copy {
+    width: 5000px;
+    height: auto;
+    position: relative;
+    flex-shrink: 0;
+    margin-bottom: 48px;
 }
+
 .ticker-block span {
   font-family: "Inconsolata", monospace;
   font-size: 0.84rem;
@@ -112,15 +109,18 @@
         transform .35s ease,
         opacity .35s ease;
 }
-@keyframes bentoScroll {
-  from {
-    transform: scale(0.0801) translateY(0px);
-  }
 
-  to {
-    transform: scale(0.0801) translateY(-23320px);
-  }
+@keyframes heroBentoScroll {
+    from {
+        transform: scale(var(--bento-scale, .0801)) translateY(0);
+    }
+
+    to {
+        transform: scale(var(--bento-scale, .0801)) translateY(-50%);
+    }
 }
+
+
 @keyframes ticker{
 
     from{
@@ -205,30 +205,19 @@
    HERO BENTO
 ========================== */
 
-.hero-bento-track{
-    position:absolute;
-    top:0;
-    left:0;
+.hero-bento-track {
+    position: absolute;
+    top: 0;
+    left: 0;
 
-    width:4244px;
+    width: 5000px;
 
-    display:flex;
-    flex-direction:column;
+    display: flex;
+    flex-direction: column;
 
-    transform-origin:top left;
-    will-change:transform;
+    transform-origin: top left;
+    will-change: transform;
 
-    animation:heroBentoScroll 90s linear infinite;
+    animation: heroBentoScroll 90s linear infinite;
 }
 
-@keyframes heroBentoScroll{
-
-    from{
-        transform:scale(.0801) translateY(0);
-    }
-
-    to{
-        transform:scale(.0801) translateY(-49.85%);
-    }
-
-}

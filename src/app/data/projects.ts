@@ -25,7 +25,8 @@ import isa1 from "@/assets-web/isamockup1.webp";
 import isa2 from "@/assets-web/isamockup2.webp";
 import isa3 from "@/assets-web/isamockup3.webp";
 import miguel from "@/assets-web/flyer_3110.webp";
-import tear1 from "@/assets-web/tear1.webp";
+import miguel2 from "@/imports/motion_miguel.mp4";
+import tear1 from "@/assets-web/tear01.webp";
 import tear2 from "@/assets-web/tear2.webp";
 import tear3 from "@/assets-web/tear3.webp";
 import tear4 from "@/assets-web/tear4.webp";
@@ -35,6 +36,22 @@ import tear7 from "@/assets-web/tear7.webp";
 import tear8 from "@/assets-web/tear8.webp";
 import tear9 from "@/assets-web/tear9.webp";
 import tear10 from "@/assets-web/tear10.webp";
+import esquina1 from "@/imports/esquina_motion.mp4";
+import esquina2 from "@/assets-web/esquina02.webp";
+import esquina3 from "@/assets-web/esquina03.webp";
+import esquina4 from "@/assets-web/esquina04.webp";
+import esquina5 from "@/assets-web/esquina05.webp";
+import esquina6 from "@/assets-web/esquina06.webp";
+import esquina7 from "@/assets-web/esquina07.webp";
+import esquina8 from "@/assets-web/esquina08.webp";
+import esquina9 from "@/assets-web/esquina09.webp";
+import esquina10 from "@/assets-web/esquina10.webp";
+import cajua01 from "@/assets-web/cajua01.webp";
+import cajua02 from "@/assets-web/cajua02.webp";
+import cajua03 from "@/assets-web/cajua03.webp";
+import cajua04 from "@/assets-web/cajua04.webp";
+import cajua05 from "@/assets-web/cajua05.webp";
+import cajua06 from "@/assets-web/cajua06.webp";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 export const projects: Project[] = [
@@ -47,6 +64,7 @@ export const projects: Project[] = [
     tags: ["Design Editorial", "Identidade Visual"],
     tools: ["Adobe InDesign", "Adobe Photoshop"],
     images: [isa1, isa2, isa3],
+    imageFit: "contain",
     featured: true,
     cardBg: "#e8ddd0",
   },
@@ -74,8 +92,20 @@ export const projects: Project[] = [
     featured: false,
     cardBg: "#ffd38c",
   },
-  {
+    {
     id: 4,
+    title: "Festival Esquina",
+    category: "Identidade Visual",
+    year: "2026",
+    description: "Projeto de identidade visual para festival de cinema ao ar livre.",
+    tags: ["Identidade Visual", "Ilustração", "Divulgação"],
+    tools: ["Adobe Illustrator", "Figma", "Adobe Photoshop"],
+    images: [esquina1, esquina2, esquina3, esquina4, esquina5, esquina6, esquina7, esquina8, esquina9, esquina10],
+    featured: false,
+    cardBg: "#BC1F00",
+  },
+  {
+    id: 5,
     title: "Trio Indecente",
     category: "Identidade Visual",
     year: "2025",
@@ -83,11 +113,24 @@ export const projects: Project[] = [
     tags: ["Identidade Visual", "Ilustração", "Divulgação"],
     tools: ["Adobe Illustrator", "Figma", "Adobe Premiere"],
     images: [trioIndecenteVideo, trioPerfil, trioProfile],
+    imageFit: "contain",
     featured: false,
     cardBg: "#E8D094",
   },
   {
-    id: 5,
+    id: 6,
+    title: "Cajuá - Doceria vegana",
+    category: "Identidade Visual",
+    year: "2026",
+    description: "Projeto acadêmico de identidade visual para doceria vegana.",
+    tags: ["Identidade Visual", "Ilustração", "Social Media"],
+    tools: ["Adobe Illustrator", "Adobe Photoshop", "Figma"],
+    images: [cajua01, cajua02, cajua03, cajua04, cajua05, cajua06],
+    featured: false,
+    cardBg: "#e8ddd0",
+  },
+  {
+    id: 7,
     title: "Coleção Fantástica",
     category: "Design Editorial",
     year: "2025",
@@ -99,7 +142,7 @@ export const projects: Project[] = [
     cardBg: "#e8ddd0",
   },
   {
-    id: 6,
+    id: 8,
     title: "Baralho de Tarô",
     category: "Identidade Visual",
     year: "2025",
@@ -111,19 +154,20 @@ export const projects: Project[] = [
     cardBg: "#BDBDDB",
   },
  {
-    id: 7,
+    id: 9,
     title: "Flyer Miguel Werneck",
     category: "Identidade Visual",
     year: "2026",
     description: "Post de divulgação de show.",
     tags: ["Social Media", "Divulgação"],
     tools: ["Figma", "Adobe Photoshop", "Adobe Illustrator"],
-    images: [miguel],
+    images: [miguel2, miguel],
+    imageFit: "contain",
     featured: false,
     cardBg: "#162c8d",
   },
     {
-    id: 8,
+    id: 10,
     title: "Helvetica — A Fonte da Discórdia",
     category: "Design Editorial",
     year: "2024",
@@ -135,7 +179,7 @@ export const projects: Project[] = [
     cardBg: "#1e1a16",
   },
    {
-    id: 9,
+    id: 11,
     title: "Meio Fio",
     category: "Identidade Visual",
     year: "2025",
@@ -143,11 +187,12 @@ export const projects: Project[] = [
     tags: ["Identidade Visual", "Social Media", "Divulgação"],
     tools: ["Adobe Photoshop", "Figma", "Adobe InDesign"],
     images: [mfCelular, mfLogo],
+    imageFit: "contain",
     featured: false,
     cardBg: "#3a3a3a",
   },
    {
-    id: 10,
+    id: 12,
     title: "Calibre 22 — Rubem Fonseca",
     category: "Design Editorial",
     year: "2024",
@@ -159,7 +204,7 @@ export const projects: Project[] = [
     cardBg: "#f0e4e0",
   },
   {
-    id: 11,
+    id: 13,
     title: "Inclui+",
     category: "UX/UI",
     year: "2024",
@@ -171,7 +216,7 @@ export const projects: Project[] = [
     cardBg: "#f5c800",
   },
   {
-    id: 12,
+    id: 14,
     title: "NUNO",
     category: "Identidade Visual",
     year: "2025",
@@ -183,7 +228,7 @@ export const projects: Project[] = [
     cardBg: "#A2414C",
   },
   {
-    id: 13,
+    id: 15,
     title: "Rafa Portella Quarteto",
     category: "Identidade Visual",
     year: "2025",
@@ -191,11 +236,12 @@ export const projects: Project[] = [
     tags: ["Identidade Visual", "Divulgação"],
     tools: ["Figma"],
     images: [postellaPost, portellaCelular],
+    imageFit: "contain",
     featured: false,
     cardBg: "#A8BB5B",
   },
   {
-    id: 14,
+    id: 16,
     title: "Manual do Astrólogo",
     category: "Design Editorial",
     year: "2024",
@@ -207,7 +253,7 @@ export const projects: Project[] = [
     cardBg: "#ccd4e8",
   },
    {
-    id: 15,
+    id: 17,
     title: "Dra Tássia Maria",
     category: "Identidade Visual",
     year: "2026",

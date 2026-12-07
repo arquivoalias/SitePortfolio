@@ -192,19 +192,20 @@ ${changing ? "opacity-0" : "opacity-100"}
     src={currentFile}
     alt={project.title}
     loading="lazy"
-decoding="async"
+    decoding="async"
     className={`
-absolute
-h-full
-w-auto
-max-w-none
-left-1/2
--translate-x-1/2
-transition-all
-duration-200
-group-hover:scale-[1.015]
-${changing ? "opacity-0" : "opacity-100"}
-`}
+      absolute
+      inset-0
+      h-full
+      w-full
+      transition-all
+      duration-200
+      group-hover:scale-[1.015]
+      ${changing ? "opacity-0" : "opacity-100"}
+    `}
+    style={{
+      objectFit: project.imageFit ?? "cover",
+    }}
   />
 )}
 

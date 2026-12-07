@@ -15,6 +15,7 @@ export interface Project {
     tools:string[];
 
     images:string[];
+    imageFit?: "cover" | "contain";
 
     featured:boolean;
 

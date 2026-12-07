@@ -189,11 +189,11 @@ const handleCopyLink = async () => {
                     loading={index === 0 ? "eager" : "lazy"}
                     decoding="async"
                     style={{
-                      display: "block",
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "contain",
-                    }}
+  display: "block",
+  width: "100%",
+  height: "100%",
+  objectFit: lightbox.project.imageFit ?? "cover",
+}}
                   />
                 )}
               </div>
