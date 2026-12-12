@@ -17,11 +17,58 @@ function createProjectSlug(title: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-export default function Projects() {
+type ProjectsProps = {
+  selectedCategory: string | null;
+  onCategoryHandled: () => void;
+};
+
+export default function Projects({
+  selectedCategory,
+  onCategoryHandled,
+}: ProjectsProps) {
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [showTools, setShowTools] = useState(false);
   const [toolsHovered, setToolsHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+  () => window.matchMedia("(max-width: 767px)").matches
+);
+
+useEffect(() => {
+  const mediaQuery = window.matchMedia("(max-width: 767px)");
+
+  const update = () => setIsMobile(mediaQuery.matches);
+
+  mediaQuery.addEventListener("change", update);
+
+  return () => mediaQuery.removeEventListener("change", update);
+}, []);
+
+const initialProjectCount = isMobile ? 6 : 5;
+  useEffect(() => {
+  if (!selectedCategory) return;
+
+  setActiveTag(selectedCategory);
+  setShowAll(false);
+  setShowTools(false);
+const [isMobile, setIsMobile] = useState(
+  () => window.matchMedia("(max-width: 767px)").matches
+);
+
+
+  const timeout = window.setTimeout(() => {
+    const section = document.getElementById("projetos");
+
+    section?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    onCategoryHandled();
+  }, 150);
+
+  return () => window.clearTimeout(timeout);
+}, [selectedCategory, onCategoryHandled]);
 
 const [lightbox, setLightbox] = useState<{
   images: string[];
@@ -91,12 +138,12 @@ const openProject = (
   const displayedProjects =
   activeTag !== null || showAll
     ? filtered
-    : filtered.slice(0, 5);
+    : filtered.slice(0, initialProjectCount);
 
   const hasMore =
   activeTag === null &&
   !showAll &&
-  filtered.length > 5;
+  filtered.length > initialProjectCount;
 
   return (
     <>
@@ -128,8 +175,7 @@ const openProject = (
     color: "#5e7e67",
 }}
           >
-            Aqui estão alguns projetos que amei fazer,
-            para você conhecer o meu estilo!
+            Aqui estão alguns projetos que amei fazer, para você conhecer o meu estilo!
           </p>
         </div>
 
@@ -201,67 +247,69 @@ const openProject = (
   </div>
 )}
         </div>
-                {/* Grid */}
-        {activeTag === null ? (
-          <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              {displayedProjects
-                .filter((p) => p.featured)
-                .map((p) => (
-                  <ProjectCard
-                    key={p.id}
-                    project={p}
-                    large={true}
-                    onImageClick={(images, idx, project) =>
-  openProject(images, idx, project)
-}
-                  />
-                ))}
-            </div>
+                
+{/* Grid */}
+{activeTag === null ? (
+  <div className="grid grid-cols-2 gap-3 md:block">
+    <div className="contents md:grid md:grid-cols-2 md:gap-5 md:mb-5">
+      {displayedProjects
+        .filter((p) => p.featured)
+        .map((p) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            large={true}
+            onImageClick={(images, idx, project) =>
+              openProject(images, idx, project)
+            }
+          />
+        ))}
+    </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-              {displayedProjects
-                .filter((p) => !p.featured)
-                .map((p) => (
-                  <ProjectCard
-                    key={p.id}
-                    project={p}
-                    large={false}
-                    onImageClick={(images, idx, project) =>
-  openProject(images, idx, project)
-}
-                  />
-                ))}
-            </div>
-          </>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {displayedProjects.length > 0 ? (
-              displayedProjects.map((p) => (
-                <ProjectCard
-                  key={p.id}
-                  project={p}
-                  large={false}
-                  onImageClick={(images, idx, project) =>
-  openProject(images, idx, project)
-}
-                />
-              ))
-            ) : (
-              <p
-                className="text-muted-foreground col-span-3"
-                style={{
-                  fontFamily: "'Inconsolata', monospace",
-                  fontSize: "0.85rem",
-                }}
-              >
-                Nenhum projeto com essa tag.
-              </p>
-            )}
-          </div>
-        )}
+    <div className="contents md:grid md:grid-cols-3 md:gap-5">
+      {displayedProjects
+        .filter((p) => !p.featured)
+        .map((p) => (
+          <ProjectCard
+            key={p.id}
+            project={p}
+            large={false}
+            onImageClick={(images, idx, project) =>
+              openProject(images, idx, project)
+            }
+          />
+        ))}
+    </div>
+  </div>
+) : (
+  <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+    {displayedProjects.length > 0 ? (
+      displayedProjects.map((p) => (
+        <ProjectCard
+          key={p.id}
+          project={p}
+          large={false}
+          onImageClick={(images, idx, project) =>
+            openProject(images, idx, project)
+          }
+        />
+      ))
+    ) : (
+      <p
+        className="text-muted-foreground col-span-full"
+        style={{
+          fontFamily: "'Inconsolata', monospace",
+          fontSize: "0.85rem",
+        }}
+      >
+        Nenhum projeto com essa tag.
+      </p>
+    )}
+  </div>
+)}
 
-        {activeTag === null && filtered.length > 5 && (
+
+        {activeTag === null && filtered.length > initialProjectCount && (
   <div className="text-center mt-12">
     <MagneticButton>
       <button

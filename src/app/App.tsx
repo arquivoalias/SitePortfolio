@@ -17,6 +17,7 @@ import Projects from "./components/Projects";
 import { Document, Page, pdfjs } from "react-pdf";
 import Ticker from "./components/Ticker";
 import Services from "./components/Services";
+import HeroBentoMobile from "./components/HeroBentoMobile";
 
 
 pdfjs.GlobalWorkerOptions.workerSrc =
@@ -29,7 +30,10 @@ pdfjs.GlobalWorkerOptions.workerSrc =
 export default function App() {
   
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+const handleCategoryHandled = () => {
+  setSelectedCategory(null);
+};
 
   const [cvOpen, setCvOpen] = useState(false);
 const [starOffset, setStarOffset] = useState({ x: 0, y: 0 });
@@ -60,24 +64,25 @@ useEffect(() => {
   return () => window.removeEventListener("resize", updateScale);
 }, []);
 
-  const scrollTo = (id: string) => {
+  
+const scrollTo = (id: string) => {
   const section = document.getElementById(id);
 
   if (!section) return;
 
-  section.scrollIntoView({
+  const headerOffset = 64;
+  const sectionPosition =
+    section.getBoundingClientRect().top + window.scrollY;
+
+  window.scrollTo({
+    top: sectionPosition - headerOffset,
     behavior: "smooth",
-    block: "start",
   });
 
   section.animate(
     [
-      {
-        opacity: 0.92,
-      },
-      {
-        opacity: 1,
-      },
+      { opacity: 0.92 },
+      { opacity: 1 },
     ],
     {
       duration: 450,
@@ -85,6 +90,7 @@ useEffect(() => {
     }
   );
 };
+
 
   return (
     <div className="bg-background text-foreground min-h-screen overflow-x-hidden" style={{ fontFamily: "'Outfit', sans-serif" }}>
@@ -293,9 +299,14 @@ useEffect(() => {
     <Hero />
 
       <Ticker />
-      
+<Services
+  onSelectCategory={setSelectedCategory}
+/>
 
-     <Projects />
+<Projects
+  selectedCategory={selectedCategory}
+  onCategoryHandled={handleCategoryHandled}
+/>
 
 <About
   profilePhoto={profilePhoto}
@@ -526,7 +537,7 @@ transition: "background .45s ease",
           
           <div className="flex items-center gap-5 shrink-0">
             {/* Instagram */}
-            <MagneticButton><a href="https://www.instagram.com/arquivoalias" className="
+            <MagneticButton><a href="https://www.instagram.com/valen.tina.real" className="
 text-primary-foreground/60
 hover:text-primary-foreground
 transition-all
@@ -640,6 +651,3 @@ inline-flex
     </div>
   );
 }
-
-
-

@@ -5,7 +5,8 @@ import FotoDePerfilHeader from "@/imports/newportrait.png";
 import FotoDePerfilHeaderBranco from "@/imports/portrait_branco.png";
 import nome from "@/imports/nomeverde.png";
 import nomeBranco from "@/imports/nomebranco.png";
-
+const whatsappUrl =
+  "https://wa.me/5521968067924?text=Ol%C3%A1%2C%20Valentina%21%20Vim%20pelo%20seu%20portf%C3%B3lio.";
 type HeaderProps = {
   menuOpen: boolean;
   setMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -27,7 +28,7 @@ export default function Header({
   }, []);
 
   useEffect(() => {
-    const sections = ["home", "projetos", "sobre", "contato"];
+    const sections = ["home", "servicos", "projetos", "sobre", "contato"];
 
     const onScroll = () => {
       let current = "home";
@@ -198,8 +199,9 @@ export default function Header({
 </button>
 
           {/* ── DESKTOP MENU ── */}
-          <div className="hidden lg:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
             {[
+              { label: "Serviços", id: "servicos" },
               { label: "Projetos", id: "projetos" },
               { label: "Sobre", id: "sobre" },
               { label: "Contato", id: "contato" },
@@ -246,7 +248,27 @@ export default function Header({
               </MagneticButton>
             ))}
           </div>
-
+{/* ── WHATSAPP BUTTON ── */}
+<MagneticButton>
+  <a
+    href={whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hidden lg:inline-flex items-center justify-center px-5 py-2.5 transition-all duration-300 hover:shadow-lg"
+    style={{
+      background: scrolled ? "#B84D6A" : "#3A5942",
+      color: "#FFFFFF",
+      fontFamily: "'Inconsolata', monospace",
+      fontSize: "0.78rem",
+      letterSpacing: "0.08em",
+      textTransform: "uppercase",
+      fontWeight: 600,
+      transition: "background .45s ease, box-shadow .3s ease",
+    }}
+  >
+    Fale comigo!
+  </a>
+</MagneticButton>
           {/* ── MOBILE MENU BUTTON ── */}
           <button
             className="lg:hidden"
@@ -263,6 +285,7 @@ export default function Header({
           </button>
         </div>
 
+        
         {/* ── MOBILE MENU ── */}
         {menuOpen && (
           <div
@@ -275,6 +298,7 @@ export default function Header({
             }}
           >
             {[
+              { label: "Serviços", id: "servicos" },
               { label: "Projetos", id: "projetos" },
               { label: "Sobre", id: "sobre" },
               { label: "Contato", id: "contato" },
@@ -291,9 +315,7 @@ export default function Header({
                   fontSize: "0.7rem",
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
-                  color: isMobile || scrolled
-                    ? "white"
-                    : "var(--foreground)",
+                  color: "white",
                   opacity: 0.82,
                   transition: "color .45s ease",
                 }}
@@ -301,9 +323,28 @@ export default function Header({
                 {item.label}
               </button>
             ))}
+
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-left transition-opacity hover:opacity-100"
+              style={{
+                fontFamily: "'Inconsolata', monospace",
+                fontSize: "0.7rem",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "white",
+                fontWeight: 700,
+                opacity: 1,
+                marginTop: "4px",
+              }}
+            >
+              Fale comigo!
+            </a>
           </div>
         )}
-      </nav>
+</nav>
     </>
   );
 }

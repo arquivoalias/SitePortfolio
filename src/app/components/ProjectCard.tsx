@@ -156,7 +156,9 @@ hover:-translate-y-0.5
 >
       <div
   className={`relative overflow-hidden transition-all duration-500 ease-out shadow-sm group-hover:shadow-2xl ${
-    large ? "aspect-[16/10]" : "aspect-[4/3]"
+    large
+  ? "aspect-[4/3] md:aspect-[16/10]"
+  : "aspect-[4/3]"
   }`}
         style={{
           background: project.cardBg ?? "var(--secondary)",
@@ -280,7 +282,10 @@ h-12
               size={20}
               strokeWidth={1.5}
               color="white"
-              style={{ transform: "rotate(225deg)",}}
+              style={{
+  transform: "rotate(225deg)",
+  filter: "drop-shadow(0 1px 2px rgba(0,0,0,.55))",
+}}
             />
           </button>
         )}
@@ -315,13 +320,16 @@ h-12
               size={20}
               strokeWidth={1.5}
               color="white"
-              style={{ transform: "rotate(45deg)" }}
+              style={{
+  transform: "rotate(45deg)",
+  filter: "drop-shadow(0 1px 2px rgba(0,0,0,.55))",
+}}
             />
           </button>
         )}
       </div>
 
-      <div className="pt-4">
+      <div className="hidden md:block pt-4">
         <h3
   className="text-foreground tracking-tight mb-1 transition-colors duration-500 group-hover:text-accent"
   style={{
@@ -358,7 +366,7 @@ h-12
         </p>
       </div>
 
-      <div className="mt-3 pb-5 border-b border-accent/30">
+      <div className="hidden md:block mt-3 pb-5 border-b border-accent/30">
         <div className="flex gap-2 flex-wrap mb-2">
           {project.tags.map((tag) => (
             <span

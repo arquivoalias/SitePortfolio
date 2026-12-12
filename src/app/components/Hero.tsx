@@ -1,19 +1,37 @@
+import { useEffect, useRef, useState, memo } from "react";
 import HeroBento from "./HeroBento";
-import { useEffect, useState, useRef, memo } from "react";
+import HeroBentoMobile from "./HeroBentoMobile";
 import TypewriterText from "./TypewriterText";
 import nome from "@/imports/nome.png";
+import HeroLogo from "./HeroLogo";
+
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return isDesktop;
+}
 
 const MemoHeroBento = memo(HeroBento);
 
 export default function Hero() {
+  const isDesktop = useIsDesktop();          // ← faltava chamar o hook
   const [visible, setVisible] = useState(false);
   const [startTyping, setStartTyping] = useState(false);
-  
-const [canHover, setCanHover] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+
   const bentoRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const rafId = useRef<number | undefined>(undefined);
 
+  // ... seus useEffect continuam iguais daqui pra baixo
 useEffect(() => {
   const t = setTimeout(() => {
     setVisible(true);
@@ -114,30 +132,32 @@ const scrollToProjects = () => {
         }}
       >
 {/* Bento */}
-<div
-  ref={bentoRef}
-  className="hidden lg:block shrink-0 overflow-hidden"
-  style={{
-    width: "clamp(280px, 32vw, 410px)",
-    position: "relative",
-    alignSelf: "stretch",
-    willChange: "transform",
-    background: "#CDD4BF",
-  }}
->
-  <MemoHeroBento />
-</div>
+{isDesktop && (
+  <div
+    ref={bentoRef}
+    className="shrink-0 overflow-hidden"
+    style={{
+      width: 340,
+      position: "relative",
+      alignSelf: "stretch",
+      willChange: "transform",
+      background: "#CDD4BF",
+    }}
+  >
+    <MemoHeroBento />
+  </div>
+)}
 
 
         {/* Texto */}
         <div
   ref={textRef}
-  className="flex flex-col items-end text-right justify-center flex-1 hero-text"
-  style={{
-    gap: "0.2rem",
-    willChange: "transform",
-    transform: "translateY(-4vh)",
-  }}
+  className="flex flex-col items-end text-right justify-end lg:justify-center flex-1 hero-text"
+style={{
+  gap: "0.2rem",
+  willChange: "transform",
+  position: "relative",
+}}
 >
           <p
             className="text-accent"
@@ -172,16 +192,9 @@ const scrollToProjects = () => {
       "opacity .8s ease .25s, transform .8s ease .25s",
   }}
 >
-  <img
-    src={nome}
-    alt="Valentina Real"
-    style={{
-      width: "clamp(260px, 78vw, 650px)",
-      height: "auto",
-      display: "block",
-      objectFit: "contain",
-    }}
-  />
+<h1 style={{ margin: 0, width: "100%", display: "flex", justifyContent: "flex-end" }}>
+  <HeroLogo start={visible} />
+</h1>
 </div>
 
           <p
@@ -193,6 +206,7 @@ const scrollToProjects = () => {
               letterSpacing: "0em",
               marginTop: "0.7rem",
               color: "#5e7e67",
+              opacity: visible ? 1 : 0,
 transform: visible
   ? "translateY(0)"
   : "translateY(24px)",
@@ -248,8 +262,14 @@ transition:
     ↓
   </span>
 </button>
+               </div>   {/* fecha o bloco do Texto */}
+      </div>     {/* fecha a div flex principal */}
+
+      {!isDesktop && (
+        <div className="-mx-6 md:-mx-12 lg:hidden">
+          <HeroBentoMobile />
         </div>
-      </div>
+      )}
     </section>
   );
 }

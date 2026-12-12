@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from "react";
 import { bentoItems } from "./bentoData";
+let layoutPromise: Promise<PositionedImage[]> | null = null;
 
+const getLayout = () => (layoutPromise ??= generateMasonryLayout());
 const GRID_WIDTH = 5000;
 const COLUMNS = 3;
 const GAP = 48;
@@ -99,18 +101,16 @@ export default function BentoGridVerticalScrollHeroBanner() {
   const [images, setImages] = useState<PositionedImage[]>([]);
 
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
 
-    generateMasonryLayout().then((layout) => {
-      if (!cancelled) {
-        setImages(layout);
-      }
-    });
+  getLayout().then((layout) => {
+    if (!cancelled) setImages(layout);
+  });
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const gridHeight = Math.max(
     0,
