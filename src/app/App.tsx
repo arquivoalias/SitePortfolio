@@ -16,6 +16,7 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import { Document, Page, pdfjs } from "react-pdf";
 import Ticker from "./components/Ticker";
+import Services from "./components/Services";
 
 
 pdfjs.GlobalWorkerOptions.workerSrc =
